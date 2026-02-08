@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Petit Chaperon Rouge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+<main class="world" id="world">
+<div class="wipe" id="wipe" aria-hidden="true"></div>
+
+<section class="emotion emotion--menu" id="menu">
+<div class="menu__bg"></div>
+<div class="papillons"></div>
+<div class="menu__panel">
+<h1 class="menu__title">PETIT<br>CHAPERON<br>ROUGE</h1>
+<ul class="menu__list">
+<li class="menu__item is-active" data-action="start">START</li>
+</ul>
+</div>
+</section>
+
+<section class="emotion emotion--joie" id="joie">
+<div class="joie__bg" id="joieBg"></div>
+<div class="papillons papillons--joie"></div>
+<div class="joie__ground"></div>
+<div class="soleil"></div>
+<div class="chaperon" id="chaperonJoie">
+<img id="spriteChaperonJoie" src="/img/chaperon1.png" alt="">
+</div>
+<p class="story" id="storyJoie"></p>
+<button class="continue" id="btnSuiteJoie">Continuer ?</button>
+</section>
+
+<section class="emotion emotion--peur" id="peur">
+<div class="peur__bg" id="peurBg"></div>
+<div class="pluie" id="pluiePeur"></div>
+<div class="chaperon" id="chaperonPeur">
+<img id="spriteChaperonPeur" src="/img/chaperon1.png" alt="">
+</div>
+<div class="loup" id="loupPeur">
+<img id="spriteLoupPeur" src="/img/loup1.png" alt="">
+</div>
+<p class="story story--peur" id="storyPeur"></p>
+<button class="continue continue--peur" id="btnSuitePeur">Continuer ?</button>
+</section>
+
+<section class="emotion emotion--tristesse" id="tristesse">
+<div class="tristesse__bg" id="tristesseBg"></div>
+<div class="pluie" id="pluieTristesse"></div>
+<canvas id="shadowsCanvas" class="canvas-layer"></canvas>
+<p class="story story--peur" id="storyTristesse"></p>
+
+<div class="chaperon chaperon--mort" id="chaperonMort">
+<img id="spriteChaperonMort" src="/img/chaperon3.png" alt="">
+</div>
+
+<div class="loup loup--sang" id="loupSang">
+<img id="spriteLoupSang" src="/img/loup3.png" alt="">
+</div>
+
+<div class="chaperon" id="chaperonTristesse">
+<img id="spriteChaperonTristesse" src="/img/chaperon1.png" alt="">
+</div>
+
+<div class="loup" id="loupTristesse">
+<img id="spriteLoupTristesse" src="/img/loup1.png" alt="">
+</div>
+</section>
+
+</main>
+
+<div class="modal" id="confirmModal" aria-hidden="true">
+<div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+<p class="modal__title" id="confirmTitle">Êtes-vous sûr de vouloir continuer ?</p>
+<div class="modal__actions">
+<button class="modal__btn modal__btn--yes" id="modalYes">OUI</button>
+<button class="modal__btn modal__btn--exit" id="modalExit">EXIT</button>
+</div>
+</div>
+</div>
+
+<div class="modal" id="gameOverModal" aria-hidden="true">
+<div class="modal__box">
+<p>GAME OVER</p>
+<button class="modal__btn" id="gameOverExit">RETOUR MENU</button>
+</div>
+</div>
+
+<audio id="sonJoie" src="/audio/joie.mp3" loop preload="auto"></audio>
+<audio id="sonPeur" src="/audio/peur.mp3" loop preload="auto"></audio>
+<audio id="sonPluie" src="/audio/pluie.mp3" loop preload="auto"></audio>
+<audio id="sonLoup" src="/audio/loup.mp3" preload="auto"></audio>
+<audio id="sonGameOver" src="/audio/gameover.mp3" preload="auto"></audio>
+<audio id="sonClick" src="/audio/click.mp3" preload="auto"></audio>
+<audio id="sonCris" src="/audio/crie.mp3" preload="auto"></audio>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
